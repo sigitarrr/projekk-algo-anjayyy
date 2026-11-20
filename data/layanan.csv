@@ -1,0 +1,8 @@
+id_layanan,nama_layanan,harga,durasi_menit,status_aktif
+L-001,Haircut Reguler,45000,30,Aktif
+L-002,Haircut + Keramas,60000,45,Aktif
+L-003,Cukur Jenggot,25000,15,Aktif
+L-004,Hair Coloring,150000,90,Aktif
+L-005,Creambath,70000,45,Aktif
+L-006,Hair Spa,120000,60,Nonaktif
+L-007,potong mulet,30000,30,Aktif

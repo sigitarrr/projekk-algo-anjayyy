@@ -1,0 +1,9 @@
+id_transaksi,kode_booking,jenis_transaksi,nominal,status_pembayaran,waktu_transaksi,keterangan
+TR-001,D-001,DP,35000,Terverifikasi,2026-11-17 08:00:00,DP 50%
+TR-002,D-001,Pelunasan,35000,Terverifikasi,2026-11-17 09:55:00,Pelunasan 50%
+TR-003,B-002,DP,30000,Terverifikasi,2026-11-17 12:00:00,DP 50%
+TR-004,B-003,DP,22500,Terverifikasi,2026-11-18 19:01:21,DP 50% terverifikasi
+TR-005,T-001,DP,45000,Gagal,2026-11-18 19:14:50,"Kedaluwarsa (lewat 15 menit), slot dilepas"
+TR-006,D-004,DP,12500,Terverifikasi,2026-11-18 19:19:52,DP 50% terverifikasi
+TR-007,D-004,Pelunasan,12500,Terverifikasi,2026-11-18 19:20:44,Pelunasan 50% saat check-in
+TR-008,W-001,Walk-in,45000,Terverifikasi,2026-11-19 11:49:59,Walk-in lunas 100%

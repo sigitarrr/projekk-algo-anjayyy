@@ -1,0 +1,7 @@
+kode_booking,nama_pelanggan,no_hp,id_capster,tanggal,jam_mulai,jam_selesai,total_harga,status_pesanan,jenis_pesanan,jumlah_reschedule
+D-001,Andi Setiawan,081234567890,C-001,2026-11-17,10:00,10:45,70000,COMPLETED,Booking,0
+B-002,Budi Santoso,081298765432,C-002,2026-11-21,14:00,14:45,60000,Confirmed,Booking,0
+B-003,SIGIT,93829179712,C-001,2026-12-12,09:30,10:00,45000,Confirmed,Booking,0
+T-001,NANTA,000000000000,C-002,2026-11-18,19:15,20:30,90000,Expired,Booking,0
+D-004,azam,892347742374,C-003,2026-11-18,19:30,19:45,25000,Checked-in,Booking,0
+W-001,azam,0123456789,C-001,2026-11-19,13:00,13:30,45000,Checked-in,Walk-in,0
