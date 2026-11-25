@@ -1,4 +1,3 @@
-
 import csv_handler as db
 import admin_menu
 import customer_menu
@@ -15,7 +14,7 @@ def main():
     while True:
         db.expire_pending()
         judul = pyfiglet.figlet_format("BARBERSHOP'S")
-        print(Fore.CYAN + judul)
+        print(Fore.CYAN+ judul)
 
         print(Fore.YELLOW + "=" * 55)
         print(Fore.GREEN + "           SISTEM MANAJEMEN & RESERVASI")
@@ -28,7 +27,7 @@ def main():
                 "2. Menu Pelanggan",
                 "3. Keluar"
             ],
-            pointer="➤",
+            pointer="➤ ",
             style=questionary.Style([
                 ("question", "fg:cyan bold"),
                 ("pointer", "fg:yellow bold"),
