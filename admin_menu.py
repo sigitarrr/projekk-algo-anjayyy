@@ -192,17 +192,6 @@ def laporan_bulanan():
         print(f"  - {c['nama_capster']:<16}: {avg:.2f} ({n} rating)" if n else f"  - {c['nama_capster']:<16}: belum ada rating")
 
 
-def simulasi_waktu():
-    print(f"Waktu sistem saat ini: {db.now()} (offset {db.get_offset()})")
-    print("Untuk uji coba (cek 15 menit, 24 jam, no-show, dll). Isi 'reset' untuk kembali ke waktu asli.")
-    s = db.ask("Majukan waktu berapa menit (negatif = mundur): ")
-    if s.lower() == "reset":
-        db.set_offset(timedelta(0))
-    elif s.lstrip("-").isdigit():
-        db.set_offset(db.get_offset() + timedelta(minutes=int(s)))
-    print(f"Waktu sistem sekarang: {db.now()}")
-
-
 def dashboard(admin):
     while True:
         db.expire_pending()
@@ -210,7 +199,7 @@ def dashboard(admin):
         pil = db.menu("MENU ADMIN", [("Kelola Capster", "1"), ("Kelola Layanan", "2"),
             ("Kelola Booking & Antrean", "3"), ("Kelola Transaksi", "4"),
             ("Lihat Rating Capster", "5"), ("Laporan Bulanan", "6"),
-            ("Simulasi Waktu", "7"), ("Logout", "8")])
+            ("Logout", "7")])
         if pil is None:
             return
         if pil == "1":
@@ -228,8 +217,6 @@ def dashboard(admin):
             laporan_bulanan()
             db.pause()
         elif pil == "7":
-            simulasi_waktu()
-        elif pil == "8":
             print("Logout.")
             return
         else:

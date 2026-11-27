@@ -36,20 +36,9 @@ NAMA_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 FMT_D, FMT_T, FMT_DT = "%Y-%m-%d", "%H:%M", "%Y-%m-%d %H:%M:%S"
 
 # ---------------------------------------------------------------- waktu
-_offset = timedelta(0)
-
 
 def now():
-    return datetime.now().replace(microsecond=0) + _offset
-
-
-def set_offset(td):
-    global _offset
-    _offset = td
-
-
-def get_offset():
-    return _offset
+    return datetime.now().replace(microsecond=0)
 
 
 def to_dt(tanggal, jam):
@@ -81,46 +70,6 @@ def write(nama, rows):
         w.writerows(rows)
 
 
-def _dummy():
-    hari_ini = datetime.now().date()
-    lalu = hari_ini - timedelta(days=1)
-    if lalu.weekday() == 6:
-        lalu -= timedelta(days=1)
-    depan = hari_ini + timedelta(days=3)
-    if depan.weekday() == 6:
-        depan += timedelta(days=1)
-    lalu, depan = lalu.strftime(FMT_D), depan.strftime(FMT_D)
-    return {
-        "admin": [["admin", "admin123", "Administrator"], ["kasir", "kasir123", "Kasir Barbershop"]],
-        "capster": [["C-001", "Rizky Pratama", "Aktif"], ["C-002", "Dimas Saputra", "Aktif"],
-                    ["C-003", "Bagas Wijaya", "Aktif"], ["C-004", "Fajar Nugroho", "Nonaktif"]],
-        "layanan": [["L-001", "Haircut Reguler", 45000, 30, "Aktif"],
-                    ["L-002", "Haircut + Keramas", 60000, 45, "Aktif"],
-                    ["L-003", "Cukur Jenggot", 25000, 15, "Aktif"],
-                    ["L-004", "Hair Coloring", 150000, 90, "Aktif"],
-                    ["L-005", "Creambath", 70000, 45, "Aktif"],
-                    ["L-006", "Hair Spa", 120000, 60, "Nonaktif"]],
-        "pesanan": [["D-001", "Andi Setiawan", "081234567890", "C-001", lalu, "10:00", "10:45", 70000,
-                     "COMPLETED", "Booking", 0],
-                    ["B-002", "Budi Santoso", "081298765432", "C-002", depan, "14:00", "14:45", 60000,
-                     "Confirmed", "Booking", 0]],
-        "detail_pesanan": [["DT-001", "D-001", "L-001", 45000, 30], ["DT-002", "D-001", "L-003", 25000, 15],
-                           ["DT-003", "B-002", "L-002", 60000, 45]],
-        "antrean": [["Q-001", "D-001", "COMPLETED", f"{lalu} 09:50:00", f"{lalu} 10:00:00", f"{lalu} 10:45:00"]],
-        "transaksi": [["TR-001", "D-001", "DP", 35000, "Terverifikasi", f"{lalu} 08:00:00", "DP 50%"],
-                      ["TR-002", "D-001", "Pelunasan", 35000, "Terverifikasi", f"{lalu} 09:55:00", "Pelunasan 50%"],
-                      ["TR-003", "B-002", "DP", 30000, "Terverifikasi", f"{lalu} 12:00:00", "DP 50%"]],
-        "rating": [["RT-001", "D-001", "C-001", 5, "Potongan rapi, pelayanan ramah", f"{lalu} 11:00:00"]],
-    }
-
-
-def init_data():
-    """Buat folder data/ + 8 CSV (header + dummy data) bila belum ada."""
-    os.makedirs(DATA_DIR, exist_ok=True)
-    dummy = _dummy()
-    for nama, kolom in SCHEMA.items():
-        if not os.path.exists(_path(nama)):
-            write(nama, [dict(zip(kolom, r)) for r in dummy[nama]])
 
 
 def simpan_semua():
