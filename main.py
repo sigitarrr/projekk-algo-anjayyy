@@ -4,7 +4,7 @@ import customer_menu
 
 import questionary
 import pyfiglet
-from colorama import Fore, Style, init
+from colorama import Fore, init
 
 init(autoreset=True)
 
