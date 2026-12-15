@@ -70,6 +70,35 @@ def write(nama, rows):
         w.writerows(rows)
 
 
+def init_data():
+    """Siapkan folder data/ dan semua file CSV bila belum ada.
+
+    - File yang belum ada / kosong dibuat otomatis lengkap dengan header kolom.
+    - Data yang sudah ada TIDAK ditimpa.
+    - Bila belum ada akun admin sama sekali, program meminta dibuatkan admin pertama
+      (tidak ada password bawaan yang tertulis di kode).
+    """
+    os.makedirs(DATA_DIR, exist_ok=True)
+    for nama, kolom in SCHEMA.items():
+        path = _path(nama)
+        if not os.path.exists(path) or os.path.getsize(path) == 0:
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerow(kolom)
+    if not read("admin"):
+        _buat_admin_pertama()
+
+
+def _buat_admin_pertama():
+    print(Fore.YELLOW + "\nBelum ada akun admin. Buat akun admin pertama.")
+    username = ""
+    while not username:
+        username = (questionary.text("Username admin:").ask() or "").strip()
+    password = ""
+    while len(password) < 6:
+        password = questionary.password("Password (min. 6 karakter):").ask() or ""
+    nama_admin = (questionary.text("Nama admin:").ask() or "").strip() or "Administrator"
+    write("admin", [{"username": username, "password": password, "nama_admin": nama_admin}])
+    print(Fore.GREEN + f"Akun admin '{username}' berhasil dibuat.")
 
 
 def simpan_semua():
